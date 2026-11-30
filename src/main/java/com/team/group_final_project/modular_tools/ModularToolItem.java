@@ -34,6 +34,7 @@ public class ModularToolItem extends Item {
         copyComponent(toolStats, stack, DataComponents.TOOL);
         copyComponent(toolStats, stack, DataComponents.WEAPON);
         copyComponent(toolStats, stack, DataComponents.ATTACK_RANGE);
+        copyComponent(toolStats, stack, DataComponents.ATTACK_ANIMATION);
         copyComponent(toolStats, stack, DataComponents.DAMAGE_TYPE);
         copyComponent(toolStats, stack, DataComponents.MINIMUM_ATTACK_CHARGE);
         copyComponent(toolStats, stack, DataComponents.PIERCING_WEAPON);
@@ -184,7 +185,6 @@ public class ModularToolItem extends Item {
 
         // Set the stats of the modular tool to the stats in the variable toolStats
         copyStandardToolComponents(toolStats, stack);
-        copyComponent(toolStats, stack, DataComponents.ATTACK_ANIMATION);
     }
 
     private void applyBindingBuffs(ItemStack toolStats, ModularToolParts parts)
