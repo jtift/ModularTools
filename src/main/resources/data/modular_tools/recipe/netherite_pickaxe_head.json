@@ -1,14 +1,8 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "equipment",
-  "pattern": [
-    "NNN",
-    " C "
-  ],
-  "key": {
-    "N": "minecraft:netherite_ingot",
-    "C": "minecraft:coal"
-  },
+  "type": "minecraft:smithing_transform",
+  "base": "modular_tools:diamond_pickaxe_head",
+  "template": "minecraft:netherite_upgrade_smithing_template",
+  "addition": "minecraft:netherite_ingot",
   "result": {
     "id": "modular_tools:netherite_pickaxe_head",
     "count": 1

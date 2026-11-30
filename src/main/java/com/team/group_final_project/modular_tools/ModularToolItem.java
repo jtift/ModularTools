@@ -25,6 +25,23 @@ public class ModularToolItem extends Item {
         stack.set(ModDataComponents.MODULAR_TOOL_PARTS.get(), parts);
     }
 
+    public void copyStandardToolComponents(ItemStack toolStats, ItemStack stack) {
+        copyComponent(toolStats, stack, DataComponents.MAX_DAMAGE);
+        copyComponent(toolStats, stack, DataComponents.DAMAGE);
+        copyComponent(toolStats, stack, DataComponents.REPAIRABLE);
+        copyComponent(toolStats, stack, DataComponents.ENCHANTABLE);
+        copyComponent(toolStats, stack, DataComponents.ENCHANTMENTS);
+        copyComponent(toolStats, stack, DataComponents.ATTRIBUTE_MODIFIERS);
+        copyComponent(toolStats, stack, DataComponents.TOOL);
+        copyComponent(toolStats, stack, DataComponents.WEAPON);
+        copyComponent(toolStats, stack, DataComponents.ATTACK_RANGE);
+        copyComponent(toolStats, stack, DataComponents.DAMAGE_TYPE);
+        copyComponent(toolStats, stack, DataComponents.MINIMUM_ATTACK_CHARGE);
+        copyComponent(toolStats, stack, DataComponents.PIERCING_WEAPON);
+        copyComponent(toolStats, stack, DataComponents.KINETIC_WEAPON);
+        copyComponent(toolStats, stack, DataComponents.USE_EFFECTS);
+    }
+
     // This will set the stats of the tool when there is a pickaxe head
     public void applyPickaxeBehavior(ItemStack stack, ModularToolParts parts) {
         // We need to check what the tool head is and set the stats accordingly
@@ -51,19 +68,7 @@ public class ModularToolItem extends Item {
         applyHandleBuffs(toolStats, parts);
 
         // Set the stats of the modular tool to the stats in the variable toolStats
-        copyComponent(toolStats, stack, DataComponents.MAX_DAMAGE);
-        copyComponent(toolStats, stack, DataComponents.DAMAGE);
-        copyComponent(toolStats, stack, DataComponents.REPAIRABLE);
-        copyComponent(toolStats, stack, DataComponents.ENCHANTABLE);
-        copyComponent(toolStats, stack, DataComponents.ATTRIBUTE_MODIFIERS);
-        copyComponent(toolStats, stack, DataComponents.TOOL);
-        copyComponent(toolStats, stack, DataComponents.WEAPON);
-        copyComponent(toolStats, stack, DataComponents.ATTACK_RANGE);
-        copyComponent(toolStats, stack, DataComponents.DAMAGE_TYPE);
-        copyComponent(toolStats, stack, DataComponents.MINIMUM_ATTACK_CHARGE);
-        copyComponent(toolStats, stack, DataComponents.PIERCING_WEAPON);
-        copyComponent(toolStats, stack, DataComponents.KINETIC_WEAPON);
-        copyComponent(toolStats, stack, DataComponents.USE_EFFECTS);
+        copyStandardToolComponents(toolStats, stack);
     }
 
     // This will set the stats of the tool when there is an axe head
@@ -92,19 +97,7 @@ public class ModularToolItem extends Item {
         applyHandleBuffs(toolStats, parts);
 
         // Set the stats of the modular tool to the stats in the variable toolStats
-        copyComponent(toolStats, stack, DataComponents.MAX_DAMAGE);
-        copyComponent(toolStats, stack, DataComponents.DAMAGE);
-        copyComponent(toolStats, stack, DataComponents.REPAIRABLE);
-        copyComponent(toolStats, stack, DataComponents.ENCHANTABLE);
-        copyComponent(toolStats, stack, DataComponents.ATTRIBUTE_MODIFIERS);
-        copyComponent(toolStats, stack, DataComponents.TOOL);
-        copyComponent(toolStats, stack, DataComponents.WEAPON);
-        copyComponent(toolStats, stack, DataComponents.ATTACK_RANGE);
-        copyComponent(toolStats, stack, DataComponents.DAMAGE_TYPE);
-        copyComponent(toolStats, stack, DataComponents.MINIMUM_ATTACK_CHARGE);
-        copyComponent(toolStats, stack, DataComponents.PIERCING_WEAPON);
-        copyComponent(toolStats, stack, DataComponents.KINETIC_WEAPON);
-        copyComponent(toolStats, stack, DataComponents.USE_EFFECTS);
+        copyStandardToolComponents(toolStats, stack);
     }
 
     // This will set the stats of the tool when there is a shovel head
@@ -133,19 +126,7 @@ public class ModularToolItem extends Item {
         applyHandleBuffs(toolStats, parts);
 
         // Set the stats of the modular tool to the stats in the variable toolStats
-        copyComponent(toolStats, stack, DataComponents.MAX_DAMAGE);
-        copyComponent(toolStats, stack, DataComponents.DAMAGE);
-        copyComponent(toolStats, stack, DataComponents.REPAIRABLE);
-        copyComponent(toolStats, stack, DataComponents.ENCHANTABLE);
-        copyComponent(toolStats, stack, DataComponents.ATTRIBUTE_MODIFIERS);
-        copyComponent(toolStats, stack, DataComponents.TOOL);
-        copyComponent(toolStats, stack, DataComponents.WEAPON);
-        copyComponent(toolStats, stack, DataComponents.ATTACK_RANGE);
-        copyComponent(toolStats, stack, DataComponents.DAMAGE_TYPE);
-        copyComponent(toolStats, stack, DataComponents.MINIMUM_ATTACK_CHARGE);
-        copyComponent(toolStats, stack, DataComponents.PIERCING_WEAPON);
-        copyComponent(toolStats, stack, DataComponents.KINETIC_WEAPON);
-        copyComponent(toolStats, stack, DataComponents.USE_EFFECTS);
+        copyStandardToolComponents(toolStats, stack);
     }
 
     // This will set the stats of the tool when there is a sword head
@@ -174,19 +155,7 @@ public class ModularToolItem extends Item {
         applyHandleBuffs(toolStats, parts);
 
         // Set the stats of the modular tool to the stats in the variable toolStats
-        copyComponent(toolStats, stack, DataComponents.MAX_DAMAGE);
-        copyComponent(toolStats, stack, DataComponents.DAMAGE);
-        copyComponent(toolStats, stack, DataComponents.REPAIRABLE);
-        copyComponent(toolStats, stack, DataComponents.ENCHANTABLE);
-        copyComponent(toolStats, stack, DataComponents.ATTRIBUTE_MODIFIERS);
-        copyComponent(toolStats, stack, DataComponents.TOOL);
-        copyComponent(toolStats, stack, DataComponents.WEAPON);
-        copyComponent(toolStats, stack, DataComponents.ATTACK_RANGE);
-        copyComponent(toolStats, stack, DataComponents.DAMAGE_TYPE);
-        copyComponent(toolStats, stack, DataComponents.MINIMUM_ATTACK_CHARGE);
-        copyComponent(toolStats, stack, DataComponents.PIERCING_WEAPON);
-        copyComponent(toolStats, stack, DataComponents.KINETIC_WEAPON);
-        copyComponent(toolStats, stack, DataComponents.USE_EFFECTS);
+        copyStandardToolComponents(toolStats, stack);
     }
 
     // This will set the stats of the tool when there is a spear head
@@ -215,20 +184,7 @@ public class ModularToolItem extends Item {
         applyHandleBuffs(toolStats, parts);
 
         // Set the stats of the modular tool to the stats in the variable toolStats
-        copyComponent(toolStats, stack, DataComponents.MAX_DAMAGE);
-        copyComponent(toolStats, stack, DataComponents.DAMAGE);
-        copyComponent(toolStats, stack, DataComponents.REPAIRABLE);
-        copyComponent(toolStats, stack, DataComponents.ENCHANTABLE);
-        copyComponent(toolStats, stack, DataComponents.ATTRIBUTE_MODIFIERS);
-        copyComponent(toolStats, stack, DataComponents.TOOL);
-        copyComponent(toolStats, stack, DataComponents.WEAPON);
-        copyComponent(toolStats, stack, DataComponents.ATTACK_RANGE);
-        copyComponent(toolStats, stack, DataComponents.DAMAGE_TYPE);
-        copyComponent(toolStats, stack, DataComponents.MINIMUM_ATTACK_CHARGE);
-        copyComponent(toolStats, stack, DataComponents.ATTACK_ANIMATION);
-        copyComponent(toolStats, stack, DataComponents.PIERCING_WEAPON);
-        copyComponent(toolStats, stack, DataComponents.KINETIC_WEAPON);
-        copyComponent(toolStats, stack, DataComponents.USE_EFFECTS);
+        copyStandardToolComponents(toolStats, stack);
     }
 
     private void applyBindingBuffs(ItemStack toolStats, ModularToolParts parts)
