@@ -1,5 +1,7 @@
 package com.team.group_final_project.modular_tools;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -147,10 +149,64 @@ public class AssemblyTableMenu extends AbstractContainerMenu {
         ItemStack bindingStack =
                 this.getSlot(AssemblyTableBlockEntity.BINDING_SLOT).getItem();
 
+        boolean headStackValid = true;
+        boolean handleStackValid = true;
+        boolean bindingStackValid = true;
+
         if (toolStack.getItem() instanceof ModularToolItem modularTool) {
             ModularToolParts existingParts = modularTool.getParts(toolStack);
 
-            if (!existingParts.equals(ModularToolParts.EMPTY)) {
+            if (existingParts.head().contains("_pickaxe_head")) {
+                if (!(BuiltInRegistries.ITEM.getKey(headStack.getItem()).toString().contains("_pickaxe_head"))) {
+                    if (headStack.getItem() instanceof ToolPartItem) {
+                        return false;
+                    }
+                }
+            } else if (existingParts.head().contains("_axe_head")) {
+                if (!(BuiltInRegistries.ITEM.getKey(headStack.getItem()).toString().contains("_axe_head"))) {
+                    if (headStack.getItem() instanceof ToolPartItem) {
+                        return false;
+                    }
+                }
+            } else if (existingParts.head().contains("_shovel_head")) {
+                if (!(BuiltInRegistries.ITEM.getKey(headStack.getItem()).toString().contains("_shovel_head"))) {
+                    if (headStack.getItem() instanceof ToolPartItem) {
+                        return false;
+                    }
+                }
+            } else if (existingParts.head().contains("_sword_head")) {
+                if (!(BuiltInRegistries.ITEM.getKey(headStack.getItem()).toString().contains("_sword_head"))) {
+                    if (headStack.getItem() instanceof ToolPartItem) {
+                        return false;
+                    }
+                }
+            } else if (existingParts.head().contains("_spear_head")) {
+                if (!(BuiltInRegistries.ITEM.getKey(headStack.getItem()).toString().contains("_spear_head"))) {
+                    if (headStack.getItem() instanceof ToolPartItem) {
+                        return false;
+                    }
+                }
+            }
+
+            if ((!(headStack.getItem() instanceof ToolPartItem)) ||
+                    (BuiltInRegistries.ITEM.getKey(headStack.getItem()).toString().equals(existingParts.head()))) {
+                headStackValid = false;
+                headStack = BuiltInRegistries.ITEM.getValue(Identifier.parse(existingParts.head())).getDefaultInstance();
+            }
+
+            if ((!(handleStack.getItem() instanceof ToolPartItem)) ||
+                    (BuiltInRegistries.ITEM.getKey(handleStack.getItem()).toString().equals(existingParts.handle()))) {
+                handleStackValid = false;
+                handleStack = BuiltInRegistries.ITEM.getValue(Identifier.parse(existingParts.handle())).getDefaultInstance();
+            }
+
+            if ((!(bindingStack.getItem() instanceof ToolPartItem)) ||
+                    (BuiltInRegistries.ITEM.getKey(bindingStack.getItem()).toString().equals(existingParts.binding()))) {
+                bindingStackValid = false;
+                bindingStack = BuiltInRegistries.ITEM.getValue(Identifier.parse(existingParts.binding())).getDefaultInstance();
+            }
+
+            if (!(headStackValid || handleStackValid || bindingStackValid)) {
                 return false;
             }
         }
@@ -158,13 +214,18 @@ public class AssemblyTableMenu extends AbstractContainerMenu {
         boolean assembled = ModularToolAssembler.assemble(toolStack, headStack, handleStack, bindingStack);
 
         if (assembled) {
-            headStack.shrink(1);
-            handleStack.shrink(1);
-            bindingStack.shrink(1);
-
-            this.getSlot(AssemblyTableBlockEntity.HEAD_SLOT).setChanged();
-            this.getSlot(AssemblyTableBlockEntity.HANDLE_SLOT).setChanged();
-            this.getSlot(AssemblyTableBlockEntity.BINDING_SLOT).setChanged();
+            if (headStackValid) {
+                headStack.shrink(1);
+                this.getSlot(AssemblyTableBlockEntity.HEAD_SLOT).setChanged();
+            }
+            if (handleStackValid) {
+                handleStack.shrink(1);
+                this.getSlot(AssemblyTableBlockEntity.HANDLE_SLOT).setChanged();
+            }
+            if (bindingStackValid) {
+                bindingStack.shrink(1);
+                this.getSlot(AssemblyTableBlockEntity.BINDING_SLOT).setChanged();
+            }
 
             this.broadcastChanges();
         }

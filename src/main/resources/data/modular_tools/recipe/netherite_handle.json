@@ -1,13 +1,8 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "pattern": [
-    " N",
-    "N "
-  ],
-  "key": {
-    "N": "minecraft:netherite_ingot"
-  },
+  "type": "minecraft:smithing_transform",
+  "base": "modular_tools:diamond_handle",
+  "template": "minecraft:netherite_upgrade_smithing_template",
+  "addition": "minecraft:netherite_ingot",
   "result": {
     "id": "modular_tools:netherite_handle",
     "count": 1
