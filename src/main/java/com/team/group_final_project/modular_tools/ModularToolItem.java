@@ -184,6 +184,7 @@ public class ModularToolItem extends Item {
 
         // Set the stats of the modular tool to the stats in the variable toolStats
         copyStandardToolComponents(toolStats, stack);
+        copyComponent(toolStats, stack, DataComponents.ATTACK_ANIMATION);
     }
 
     private void applyBindingBuffs(ItemStack toolStats, ModularToolParts parts)
